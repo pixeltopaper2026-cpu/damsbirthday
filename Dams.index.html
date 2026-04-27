@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Love ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ff758c, #ff7eb3);
+      color: white;
+      text-align: center;
+    }
+
+    .container {
+      padding: 40px;
+    }
+
+    h1 {
+      font-size: 45px;
+    }
+
+    .slideshow {
+      width: 300px;
+      height: 300px;
+      margin: 30px auto;
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .slides {
+      display: none;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .heart {
+      font-size: 50px;
+      animation: heartbeat 1s infinite;
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 20px;
+      background: white;
+      color: #ff4b7d;
+      cursor: pointer;
+    }
+
+    #hiddenMessage {
+      display: none;
+      margin-top: 20px;
+      font-size: 20px;
+    }
+
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Happy Birthday, My Love! 🎉</h1>
+    <div class="heart">❤️</div>
+
+    <p>Our beautiful memories together 💕</p>
+
+    <!-- SLIDESHOW -->
+    <div class="slideshow">
+      <img class="slides" src="photo1.jpg">
+      <img class="slides" src="photo2.jpg">
+      <img class="slides" src="photo3.jpg">
+      <img class="slides" src="photo4.jpg">
+    </div>
+
+    <button onclick="showMessage()">Click for a Surprise 💌</button>
+
+    <p id="hiddenMessage">
+      You are my happiness, my safe place, and my greatest adventure.  
+      Happy Birthday, baby! I love you forever ❤️
+    </p>
+  </div>
+
+  <script>
+    let slideIndex = 0;
+    showSlides();
+
+    function showSlides() {
+      let slides = document.getElementsByClassName("slides");
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+      }
+      slideIndex++;
+      if (slideIndex > slides.length) { slideIndex = 1; }
+      slides[slideIndex - 1].style.display = "block";
+      setTimeout(showSlides, 2000); // change every 2 seconds
+    }
+
+    function showMessage() {
+      document.getElementById("hiddenMessage").style.display = "block";
+    }
+  </script>
+</body>
+</html>
